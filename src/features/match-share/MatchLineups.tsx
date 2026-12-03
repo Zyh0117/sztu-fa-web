@@ -1,4 +1,5 @@
 import type { Match } from '../../types';
+import { MatchPitchPanel } from './formation/MatchPitchPanel';
 
 const lineupGroups = [
   { type: 'starting', label: '首发球员', empty: '未公布首发' },
@@ -11,6 +12,7 @@ export function MatchLineups({ match }: { match: Match }) {
   return (
     <section className="match-lineups" aria-labelledby="lineups-heading">
       <h2 id="lineups-heading" className="visually-hidden">比赛阵容</h2>
+      <MatchPitchPanel match={match} />
       <div className="lineup-grid">
         {([
           { side: 'home', label: '主', team: match.homeTeam },
